@@ -1,0 +1,18 @@
+{
+  "currency": "USD",
+  "collections": {
+    "nocturne": { "name": "Nocturne", "base": 14200 },
+    "meridian": { "name": "Meridian", "base": 18900 },
+    "eclipse": { "name": "Eclipse", "base": 62000 }
+  },
+  "finishes": {
+    "rose-gold": { "name": "Rose Gold", "add": 0 },
+    "yellow-gold": { "name": "Yellow Gold", "add": 1600 },
+    "platinum": { "name": "Platinum", "add": 5300 }
+  },
+  "straps": {
+    "alligator": { "name": "Alligator", "add": 0 },
+    "milanese-mesh": { "name": "Milanese mesh", "add": 600 },
+    "calfskin": { "name": "Calfskin", "add": -300 }
+  }
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurum Noir — Haute Horlogerie</title>
+<meta name="claude:search" content="A fictional luxury watch brand landing page with an animated gold-dust hero, a live-time watch face, and an interactive configurator that updates the price. Looks like a dark, gold-accented haute horlogerie storefront with a light ivory mode. Also known as a luxury product landing page or watch configurator demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f6f1e7;--bg2:#ece4d3;--ink:#17130c;--mute:#6b6252;--gold:#9a7424;--gold2:#c9a24a;--line:rgba(23,19,12,.14);--glass:rgba(246,241,231,.82);--card:#fbf8f1;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0a08;--bg2:#14110c;--ink:#f3ead7;--mute:#a89c82;--gold:#d8b45e;--gold2:#f0d48a;--line:rgba(243,234,215,.14);--glass:rgba(11,10,8,.78);--card:#14110c}}
+:root[data-theme="dark"]{--bg:#0b0a08;--bg2:#14110c;--ink:#f3ead7;--mute:#a89c82;--gold:#d8b45e;--gold2:#f0d48a;--line:rgba(243,234,215,.14);--glass:rgba(11,10,8,.78);--card:#14110c}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--glass);backdrop-filter:blur(14px);z-index:10}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--glass);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:500 22px var(--serif);letter-spacing:.32em;text-transform:uppercase}
+.logo b{color:var(--gold);font-weight:500}
+nav{display:flex;gap:28px;align-items:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+nav a:hover{color:var(--gold)}
+button{font:inherit;color:inherit;cursor:pointer}
+.ghost{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero{position:relative;min-height:calc(100svh - 64px);display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,var(--bg2),var(--bg) 70%)}
+#dust{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;padding:60px 0}
+.eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-size:clamp(46px,9vw,118px);margin:18px 0 22px;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{max-width:520px;margin:0 auto 34px;color:var(--mute)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130c;border:0;padding:15px 36px;border-radius:2px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px var(--gold)}
+section{padding:110px 0}
+.head{text-align:center;margin-bottom:56px}
+.head h2{font-size:clamp(34px,5vw,58px);margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);padding:34px 28px 30px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s,border-color .3s}
+.card:hover{border-color:var(--gold)}
+.card .num{font:italic 400 64px var(--serif);color:var(--gold);line-height:1}
+.card h3{font-size:30px;margin:18px 0 8px}
+.card p{color:var(--mute);margin:0 0 18px;font-size:14px}
+.card .pr{font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.conf{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.stage{background:radial-gradient(circle at 50% 40%,var(--bg2),var(--bg));border:1px solid var(--line);padding:30px}
+.stage svg{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
+.opts h3{font-size:15px;font-family:var(--sans);font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin:0 0 12px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.chip{background:none;border:1px solid var(--line);padding:10px 18px;font-size:13px;transition:.25s}
+.chip[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.total{font:500 52px var(--serif);margin:6px 0 24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;border-block:1px solid var(--line);padding:50px 0}
+.stats b{display:block;font:500 54px var(--serif);color:var(--gold)}
+.stats span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+blockquote{margin:0;background:var(--card);border:1px solid var(--line);padding:30px}
+blockquote p{font:italic 400 22px/1.4 var(--serif);margin:0 0 16px}
+blockquote cite{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-style:normal}
+form{display:flex;gap:10px;max-width:520px;margin:0 auto;flex-wrap:wrap}
+input{flex:1 1 240px;background:none;border:1px solid var(--line);color:var(--ink);padding:14px 16px;font:inherit}
+input:focus{outline:none;border-color:var(--gold)}
+#msg{text-align:center;margin-top:18px;min-height:1.7em;color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;font-size:12px;color:var(--mute)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+@media (max-width:860px){.grid,.conf,.stats{grid-template-columns:1fr}.conf{gap:30px}nav a{display:none}.stats{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#top">Aurum <b>Noir</b></a>
+<nav><a href="#collection">Collection</a><a href="#atelier">Atelier</a><a href="#reserve">Reserve</a><button class="ghost" id="theme" type="button">Theme</button></nav></div></header>
+
+<main id="top">
+<div class="hero"><canvas id="dust" aria-hidden="true"></canvas>
+<div class="in wrap"><div class="eyebrow">Geneva · Est. 1887</div>
+<h1>Time, <em>refined</em><br>to the last micron.</h1>
+<p>Hand-finished calibres. Eighty-hour reserve. Forty-eight pieces a year, each numbered and certified.</p>
+<a class="btn" href="#atelier">Configure yours</a></div></div>
+
+<section id="collection"><div class="wrap">
+<div class="head rv"><div class="eyebrow">The Collection</div><h2>Three expressions</h2></div>
+<div class="grid">
+<article class="card rv"><div class="num">I</div><h3>Nocturne</h3><p>Midnight-blue grand feu enamel dial with a sapphire caseback revealing the perpetual rotor.</p><div class="pr">From $14,200</div></article>
+<article class="card rv"><div class="num">II</div><h3>Meridian</h3><p>A dual-time complication, regulated in five positions and tested for thirty days.</p><div class="pr">From $18,900</div></article>
+<article class="card rv"><div class="num">III</div><h3>Eclipse</h3><p>A tourbillon under a domed crystal, limited to twelve pieces worldwide.</p><div class="pr">From $62,000</div></article>
+</div></div></section>
+
+<section id="atelier" style="background:var(--bg2)"><div class="wrap">
+<div class="head rv"><div class="eyebrow">The Atelier</div><h2>Make it yours</h2></div>
+<div class="conf rv">
+<div class="stage"><svg viewBox="0 0 200 200" role="img" aria-label="Watch face showing the current time">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop id="s1" offset="0" stop-color="#f1c4a8"/><stop id="s2" offset="1" stop-color="#b76e4b"/></linearGradient></defs>
+<circle cx="100" cy="100" r="96" fill="url(#g)"/><circle cx="100" cy="100" r="86" fill="#0d0c0a"/>
+<circle cx="100" cy="100" r="86" fill="none" stroke="url(#g)" stroke-width=".6"/>
+<g id="ticks"></g><text x="100" y="62" text-anchor="middle" font-family="Georgia,serif" font-size="9" letter-spacing="3" fill="url(#g)">AURUM NOIR</text>
+<line id="hh" x1="100" y1="100" x2="100" y2="58" stroke="#f3ead7" stroke-width="3.2" stroke-linecap="round"/>
+<line id="mh" x1="100" y1="100" x2="100" y2="34" stroke="#f3ead7" stroke-width="2" stroke-linecap="round"/>
+<line id="sh" x1="100" y1="112" x2="100" y2="28" stroke="url(#g)" stroke-width="1"/>
+<circle cx="100" cy="100" r="3.5" fill="url(#g)"/></svg></div>
+<div class="opts"><h3>Case</h3><div class="row" id="finish"></div><h3>Strap</h3><div class="row" id="strap"></div>
+<div class="total" id="total" aria-live="polite"></div>
+<button class="btn" id="hold" type="button">Reserve this configuration</button></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="stats rv"><div><b data-to="138">0</b><span>Years of craft</span></div><div><b data-to="48">0</b><span>Pieces per year</span></div><div><b data-to="80">0</b><span>Hour power reserve</span></div><div><b data-to="602">0</b><span>Hand-finished parts</span></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap grid">
+<blockquote class="rv"><p>“The finishing under the loupe is simply unreal.”</p><cite>Collector, Singapore</cite></blockquote>
+<blockquote class="rv"><p>“It wears like a quiet secret, and keeps time like a promise.”</p><cite>Private client, London</cite></blockquote>
+<blockquote class="rv"><p>“Nothing else at this level feels so personal.”</p><cite>Collector, New York</cite></blockquote>
+</div></section>
+
+<section id="reserve" style="background:var(--bg2)"><div class="wrap">
+<div class="head rv"><div class="eyebrow">Private Appointments</div><h2>Join the waiting list</h2></div>
+<form id="f" class="rv" novalidate><input id="em" type="email" placeholder="Your email address" aria-label="Email address" autocomplete="email"><button class="btn" type="submit">Request</button></form>
+<div id="msg" role="status"></div>
+</div></section>
+</main>
+<footer>© 2026 Aurum Noir, a fictional maison created for demonstration.</footer>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#theme").onclick=()=>{const d=root.dataset.theme==="dark"||(!root.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);root.dataset.theme=d?"light":"dark"};
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+$$(".rv").forEach(n=>io.observe(n));
+
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+const to=+e.target.dataset.to,t0=performance.now();
+const step=t=>{const p=Math.min((t-t0)/1400,1);e.target.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};
+reduce?e.target.textContent=to:requestAnimationFrame(step)}),{threshold:.6});
+$$("[data-to]").forEach(n=>cio.observe(n));
+
+$$(".card").forEach(c=>{
+c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*10+"deg");c.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*10+"deg")});
+c.addEventListener("pointerleave",()=>{c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")})});
+
+const cv=$("#dust"),cx=cv.getContext("2d");let W=0,H=0,P=[];
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+P=Array.from({length:Math.round(W*H/16000)+20},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,v:Math.random()*.25+.05,a:Math.random()*6.28}))};
+size();addEventListener("resize",size);
+const paint=()=>{cx.clearRect(0,0,W,H);const g=getComputedStyle(root).getPropertyValue("--gold2").trim()||"#c9a24a";cx.fillStyle=g;
+P.forEach(p=>{p.y-=p.v;p.a+=.02;p.x+=Math.sin(p.a)*.25;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}cx.globalAlpha=.25+.45*Math.abs(Math.sin(p.a));cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()});
+if(!reduce)requestAnimationFrame(paint)};paint();
+
+const T=$("#ticks");for(let i=0;i<60;i++){const l=document.createElementNS("http://www.w3.org/2000/svg","line"),m=i%5===0;
+l.setAttribute("x1",100);l.setAttribute("x2",100);l.setAttribute("y1",m?17:20);l.setAttribute("y2",m?27:23);l.setAttribute("stroke",m?"url(#g)":"#6b6252");l.setAttribute("stroke-width",m?2:.7);l.setAttribute("transform",`rotate(${i*6} 100 100)`);T.appendChild(l)}
+const hh=$("#hh"),mh=$("#mh"),sh=$("#sh");
+const tick=()=>{const n=new Date(),s=n.getSeconds()+(reduce?0:n.getMilliseconds()/1000),m=n.getMinutes()+s/60,h=(n.getHours()%12)+m/60;
+sh.setAttribute("transform",`rotate(${s*6} 100 100)`);mh.setAttribute("transform",`rotate(${m*6} 100 100)`);hh.setAttribute("transform",`rotate(${h*30} 100 100)`);
+reduce?setTimeout(tick,1000):requestAnimationFrame(tick)};tick();
+
+const FIN=[{n:"Rose Gold",add:0,c:["#f1c4a8","#b76e4b"]},{n:"Yellow Gold",add:1600,c:["#f6e08a","#a8801f"]},{n:"Platinum",add:5300,c:["#f2f4f7","#8a93a0"]}];
+const STR=[{n:"Alligator",add:0},{n:"Milanese mesh",add:600},{n:"Calfskin",add:-300}];
+const fmt=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+let fi=0,si=0;
+const chips=(id,arr,get,set)=>{const box=$(id);arr.forEach((o,i)=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=o.n;b.onclick=()=>{set(i);render()};box.appendChild(b)})};
+chips("#finish",FIN,()=>fi,i=>fi=i);chips("#strap",STR,()=>si,i=>si=i);
+function render(){$$("#finish .chip").forEach((b,i)=>b.setAttribute("aria-pressed",i===fi));$$("#strap .chip").forEach((b,i)=>b.setAttribute("aria-pressed",i===si));
+$("#s1").setAttribute("stop-color",FIN[fi].c[0]);$("#s2").setAttribute("stop-color",FIN[fi].c[1]);
+$("#total").textContent=fmt.format(14200+FIN[fi].add+STR[si].add)}
+render();
+$("#hold").onclick=()=>{$("#msg").textContent=`Configuration saved: ${FIN[fi].n} on ${STR[si].n}, ${fmt.format(14200+FIN[fi].add+STR[si].add)}. Add your email to reserve it.`;$("#reserve").scrollIntoView({behavior:reduce?"auto":"smooth"});$("#em").focus({preventScroll:true})};
+
+$("#f").addEventListener("submit",e=>{e.preventDefault();const v=$("#em").value.trim();
+$("#msg").textContent=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?"Thank you. A client advisor will be in touch privately.":"Please enter a valid email address."});
+})();
+</script>
+</body>
+</html>
